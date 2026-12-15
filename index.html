@@ -109,12 +109,18 @@ h1,h2,h3,.serif{font-family:var(--serif)}
 .control:focus,.date-wrap:focus-within{border-color:#9c762d;box-shadow:0 0 0 3px rgba(156,118,45,.12)}
 .control::placeholder{color:#a59a89}
 select.control{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%238b6a2c' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
-.date-wrap{display:flex;align-items:center;gap:8px;padding:0 7px 0 12px}
-.date-wrap input{min-width:0;width:100%;height:100%;border:0;outline:0;background:transparent;color:#2c241d;font-size:14px;padding:0;box-shadow:none}
-.date-wrap input::placeholder{color:#a59a89}
+.date-wrap{display:flex;align-items:center;gap:8px;padding:0 7px 0 12px;overflow:hidden}
+.date-wrap .date-control{display:block;flex:1 1 0;width:0;min-width:0;max-width:100%;height:100%;padding:0 2px;border:0;outline:0;background:transparent;color:#2c241d;font-size:14px;line-height:1;box-shadow:none;appearance:none;-webkit-appearance:none}
+.date-wrap .date-control::-webkit-calendar-picker-indicator{opacity:0;width:1px;margin:0;padding:0}
+.date-wrap .date-control::-webkit-date-and-time-value{text-align:left;min-width:0}
 .date-trigger{width:34px;height:34px;flex:0 0 34px;border:0;background:#f2ecdf;color:#80602c;display:grid;place-items:center}
 .date-trigger svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7}
-.native-date{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.guest-stepper{display:flex;align-items:center;width:100%;min-width:0;max-width:100%;height:49px;border:1px solid #d5c9b5;background:#fff;box-sizing:border-box}
+.guest-step{width:46px;height:100%;flex:0 0 46px;border:0;background:#f2ecdf;color:#80602c;font-size:22px;line-height:1;display:grid;place-items:center;touch-action:manipulation}
+.guest-step:active{background:#e8dcc5}
+.guest-count-input{width:0;min-width:0;flex:1 1 auto;height:100%;border:0;outline:0;text-align:center;background:transparent;color:#2c241d;font-size:16px;font-weight:700;padding:0 4px;box-shadow:none;appearance:textfield;-moz-appearance:textfield}
+.guest-count-input::-webkit-outer-spin-button,.guest-count-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.guest-count-suffix{flex:0 0 auto;color:#75695a;font-size:12px;padding:0 5px;white-space:nowrap}
 .field-hint{font-size:10px;line-height:1.5;color:#8b8172;margin:6px 0 0}
 .phone-wrap{position:relative}
 .phone-wrap .control{padding-left:42px}
@@ -181,7 +187,7 @@ textarea.control{height:auto;min-height:92px;padding:12px 13px;resize:vertical;l
  .hero-content{width:calc(100% - 36px);padding:105px 0 80px}.hero-logo{width:124px;height:124px;margin-bottom:18px}.hero-kicker{font-size:10px;letter-spacing:.23em}.hero h1{font-size:clamp(42px,12vw,62px);letter-spacing:.045em}.hero-subtitle{font-size:12px;letter-spacing:.19em;max-width:340px}.hero-meta{gap:10px 18px;margin:25px 0}.hero-actions .outline-btn,.hero-actions .gold-btn{min-height:48px;padding:0 16px;font-size:10px}
  .intro{padding:55px 0 20px}.branches-section{padding:28px 0 58px}.container{width:calc(100% - 32px)}
  .branch-grid{grid-template-columns:1fr;gap:12px}.branch-card{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:1fr;align-items:stretch;min-height:126px}.branch-image-wrap{height:100%;min-height:126px}.branch-image{position:absolute;inset:0}.branch-body{padding:14px 15px;gap:6px}.branch-name{font-size:18px}.branch-address{font-size:10px;letter-spacing:.08em;min-height:0}.branch-phone{font-size:14px;padding-top:0}.branch-hint{font-size:9px}.branch-ribbon{top:8px;left:8px;transform:none;font-size:10px;padding:4px 11px}.branch-check{right:7px;top:7px;width:24px;height:24px}
- .booking-section{padding:56px 0 64px}.booking-shell{padding:23px 16px 21px}.booking-head{margin-bottom:22px}.booking-title{font-size:31px}.booking-lead{font-size:12px}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.field{min-width:0;width:100%}.field.full{grid-column:1/-1}.field label{font-size:9px;letter-spacing:.1em;margin-bottom:6px}.control,.date-wrap{height:48px;padding-left:10px;padding-right:10px;font-size:16px}.date-wrap{padding-right:5px}.date-wrap input{font-size:14px}.date-trigger{width:32px;height:32px;flex-basis:32px}.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice{padding:9px 8px;gap:8px;font-size:11px;min-height:49px}.choice-mark{width:16px;height:16px;flex-basis:16px}.form-bottom{display:flex;flex-direction:column;align-items:stretch;gap:13px}.form-consent{max-width:none}.form-submit{width:100%;min-height:50px}
+ .booking-section{padding:56px 0 64px}.booking-shell{padding:23px 16px 21px}.booking-head{margin-bottom:22px}.booking-title{font-size:31px}.booking-lead{font-size:12px}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.field{min-width:0;width:100%}.field.full{grid-column:1/-1}.field label{font-size:9px;letter-spacing:.1em;margin-bottom:6px}.control,.date-wrap{height:48px;padding-left:10px;padding-right:10px;font-size:16px}.date-wrap{padding-right:5px;gap:5px}.date-wrap .date-control{font-size:14px}.date-trigger{width:32px;height:32px;flex-basis:32px}.guest-stepper{height:48px}.guest-step{width:40px;flex-basis:40px}.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice{padding:9px 8px;gap:8px;font-size:11px;min-height:49px}.choice-mark{width:16px;height:16px;flex-basis:16px}.form-bottom{display:flex;flex-direction:column;align-items:stretch;gap:13px}.form-consent{max-width:none}.form-submit{width:100%;min-height:50px}
  .info-strip{padding:44px 0 50px}.info-points{gap:15px 20px}.info-point{font-size:10px}
  .site-footer{padding:48px 0 120px}.footer-title{font-size:20px;margin-bottom:26px}.footer-branches{grid-template-columns:1fr;gap:22px;margin-bottom:35px}.footer-branch{display:grid;grid-template-columns:110px minmax(0,1fr);gap:3px 15px;text-align:left;align-items:center}.footer-branch-img{grid-row:1/4;height:96px;margin:0}.footer-branch h3{font-size:17px;margin:0}.footer-branch p{font-size:10px;margin:0}.footer-branch a{font-size:15px}.footer-info{grid-template-columns:1fr;gap:28px}.footer-info-value{font-size:12px}
  .mobile-bar{position:fixed;z-index:1200;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:9px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(7,6,5,.97);border-top:1px solid rgba(212,175,55,.5);box-shadow:0 -8px 26px rgba(0,0,0,.3);backdrop-filter:blur(12px)}
@@ -283,13 +289,12 @@ textarea.control{height:auto;min-height:92px;padding:12px 13px;resize:vertical;l
     <form id="bookingForm" novalidate>
      <div class="form-grid">
       <div class="field">
-       <label for="visitDateText">Дата визита *</label>
+       <label for="visitDateNative">Дата визита *</label>
        <div class="date-wrap">
-        <input id="visitDateText" type="text" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" required aria-describedby="dateHint">
-        <button class="date-trigger" id="dateTrigger" type="button" aria-label="Открыть календарь"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></button>
-        <input class="native-date" id="visitDateNative" type="date" tabindex="-1" aria-hidden="true">
+        <input class="date-control" id="visitDateNative" type="date" required aria-describedby="dateHint">
+        <button class="date-trigger" id="dateTrigger" type="button" aria-label="Открыть календарь" title="Открыть календарь"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></button>
        </div>
-       <p class="field-hint" id="dateHint">Введите дату или выберите её в календаре.</p>
+       <p class="field-hint" id="dateHint">Выберите дату в календаре. Прошедшие даты недоступны.</p>
       </div>
       <div class="field">
        <label for="visitTime">Время визита *</label>
@@ -298,10 +303,12 @@ textarea.control{height:auto;min-height:92px;padding:12px 13px;resize:vertical;l
       </div>
       <div class="field">
        <label for="guestCount">Количество гостей *</label>
-       <select class="control" id="guestCount" required>
-        <option value="">Выберите</option>
-        <option>1 гость</option><option>2 гостя</option><option>3 гостя</option><option>4 гостя</option><option>5 гостей</option><option>6 гостей</option><option>7 гостей</option><option>8 гостей</option><option>9 гостей</option><option>10 гостей</option><option>11 гостей</option><option>12 гостей</option><option>Более 12 гостей</option>
-       </select>
+       <div class="guest-stepper" role="group" aria-label="Количество гостей">
+        <button class="guest-step" id="guestMinus" type="button" aria-label="Уменьшить количество гостей">−</button>
+        <input class="guest-count-input" id="guestCount" type="number" inputmode="numeric" min="1" step="1" value="2" required aria-label="Количество гостей">
+        <span class="guest-count-suffix" id="guestCountSuffix">гостя</span>
+        <button class="guest-step" id="guestPlus" type="button" aria-label="Увеличить количество гостей">+</button>
+       </div>
       </div>
       <div class="field">
        <label for="visitReason">Повод визита</label>
@@ -395,7 +402,8 @@ textarea.control{height:auto;min-height:92px;padding:12px 13px;resize:vertical;l
  const header=$('siteHeader'), nav=$('mainNav'), menuToggle=$('menuToggle');
  const branchCards=[...document.querySelectorAll('.branch-card')];
  const branchError=$('branchError');
- const dateText=$('visitDateText'), dateNative=$('visitDateNative'), dateTrigger=$('dateTrigger'), timeSelect=$('visitTime');
+ const dateNative=$('visitDateNative'), dateTrigger=$('dateTrigger'), timeSelect=$('visitTime');
+ const guestCount=$('guestCount'), guestSuffix=$('guestCountSuffix');
  function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2500)}
  function scrollToBooking(){ $('booking').scrollIntoView({behavior:'smooth',block:'start'}); }
  function chooseBranch(key){
@@ -416,17 +424,35 @@ textarea.control{height:auto;min-height:92px;padding:12px 13px;resize:vertical;l
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false')}));
  $('mobileSubmit').addEventListener('click',scrollToBooking);
  $('mobileCall').addEventListener('click',()=>{if(!selectedBranch){$('branches').scrollIntoView({behavior:'smooth'});branchError.classList.add('show');toast('Сначала выберите филиал');return;}window.location.href='tel:'+selectedBranch.tel;});
- // Date input formatting and calendar picker
+ // Native calendar picker: works with the device's date UI on mobile.
  function todayISO(){const d=new Date();const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
  dateNative.min=todayISO();
- function parseRuDate(v){const m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v);if(!m)return null;const day=+m[1],month=+m[2],year=+m[3];const dt=new Date(year,month-1,day);if(dt.getFullYear()!==year||dt.getMonth()!==month-1||dt.getDate()!==day)return null;return dt}
- function isoToRu(iso){if(!iso)return '';const [y,m,d]=iso.split('-');return `${d}.${m}.${y}`}
- function applyDate(iso){if(!iso)return;dateNative.value=iso;dateText.value=isoToRu(iso);dateText.setCustomValidity('');populateTimes(new Date(iso+'T12:00:00'))}
- function formatDateDigits(value){let d=value.replace(/\D/g,'').slice(0,8);if(d.length>4)return d.slice(0,2)+'.'+d.slice(2,4)+'.'+d.slice(4);if(d.length>2)return d.slice(0,2)+'.'+d.slice(2);return d}
- dateText.addEventListener('input',()=>{const old=dateText.value;const pos=dateText.selectionStart||0;const next=formatDateDigits(old);dateText.value=next;let iso='';if(next.length===10){const dt=parseRuDate(next);if(dt && dt>=new Date(todayISO()+'T00:00:00')){iso=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');dateText.setCustomValidity('');populateTimes(dt);}else{dateText.setCustomValidity('Выберите сегодняшнюю или будущую дату.');timeSelect.value='';}}else{dateText.setCustomValidity('Введите дату в формате ДД.ММ.ГГГГ.');timeSelect.innerHTML='<option value="">Сначала дата</option>';timeSelect.disabled=true;}dateNative.value=iso;});
- dateText.addEventListener('blur',()=>{if(!dateText.value)return;const dt=parseRuDate(dateText.value);if(!dt||dt<new Date(todayISO()+'T00:00:00')){dateText.setCustomValidity('Проверьте дату. Используйте формат ДД.ММ.ГГГГ.');}else dateText.setCustomValidity('')});
- dateTrigger.addEventListener('click',()=>{try{if(dateNative.showPicker)dateNative.showPicker();else dateNative.click()}catch(e){dateNative.click()}});
- dateNative.addEventListener('change',()=>applyDate(dateNative.value));
+ function handleDateChange(){
+  if(!dateNative.value){timeSelect.innerHTML='<option value="">Сначала дата</option>';timeSelect.disabled=true;return;}
+  dateNative.setCustomValidity('');
+  timeSelect.value='';
+  populateTimes(new Date(dateNative.value+'T12:00:00'));
+ }
+ dateNative.addEventListener('change',handleDateChange);
+ dateNative.addEventListener('input',handleDateChange);
+ dateTrigger.addEventListener('click',()=>{
+  try{if(typeof dateNative.showPicker==='function')dateNative.showPicker();else{dateNative.focus();dateNative.click();}}
+  catch(e){dateNative.focus();dateNative.click();}
+ });
+ // Editable guest counter with touch-friendly step buttons.
+ function guestWord(n){const n10=n%10,n100=n%100;if(n100>=11&&n100<=14)return 'гостей';if(n10===1)return 'гость';if(n10>=2&&n10<=4)return 'гостя';return 'гостей'}
+ function syncGuestCount(){
+  let value=parseInt(guestCount.value,10);
+  if(!Number.isFinite(value)||value<1)value=1;
+  guestCount.value=String(value);
+  guestSuffix.textContent=guestWord(value);
+  guestCount.setCustomValidity('');
+ }
+ $('guestMinus').addEventListener('click',()=>{guestCount.value=String(Math.max(1,(parseInt(guestCount.value,10)||1)-1));syncGuestCount();});
+ $('guestPlus').addEventListener('click',()=>{guestCount.value=String((parseInt(guestCount.value,10)||1)+1);syncGuestCount();});
+ guestCount.addEventListener('input',()=>{const v=parseInt(guestCount.value,10);guestSuffix.textContent=Number.isFinite(v)&&v>0?guestWord(v):'гостей';});
+ guestCount.addEventListener('change',syncGuestCount);
+ syncGuestCount();
  function populateTimes(date){
   const day=date.getDay(); // 0 Sun, 5 Fri, 6 Sat
   const late=day===5||day===6;
@@ -447,14 +473,15 @@ textarea.control{height:auto;min-height:92px;padding:12px 13px;resize:vertical;l
   phoneInput.value=out;
   phoneInput.setCustomValidity(digits.length===11?'':'Введите полный номер телефона.');
  });
- function getDateISO(){const dt=parseRuDate(dateText.value.trim());if(!dt)return '';return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')}
+ function getDateISO(){return dateNative.value||'';}
  function formatLongDate(dt){return dt.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
  const form=$('bookingForm');
  form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!selectedBranch){branchError.classList.add('show');$('branches').scrollIntoView({behavior:'smooth'});toast('Выберите филиал');return;}
   const iso=getDateISO();
-  if(!iso){dateText.setCustomValidity('Введите корректную дату в формате ДД.ММ.ГГГГ.');dateText.reportValidity();return;}
+  if(!iso){dateNative.setCustomValidity('Выберите дату визита в календаре.');dateNative.reportValidity();return;}
+  dateNative.setCustomValidity('');
   if(!timeSelect.value){timeSelect.reportValidity();return;}
   if(!form.reportValidity())return;
   const dt=new Date(iso+'T12:00:00');
@@ -467,7 +494,7 @@ textarea.control{height:auto;min-height:92px;padding:12px 13px;resize:vertical;l
    'Телефон филиала: '+selectedBranch.phone,
    'Дата: '+dateLabel,
    'Время: '+timeSelect.value,
-   'Количество гостей: '+$('guestCount').value,
+   'Количество гостей: '+guestCount.value+' '+guestWord(parseInt(guestCount.value,10)||1),
    'Повод: '+($('visitReason').value||'не указан'),
    'Имя: '+$('guestName').value.trim(),
    'Телефон гостя: '+phoneInput.value,
