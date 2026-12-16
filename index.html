@@ -621,7 +621,7 @@ textarea.control{height:96px;min-height:96px;padding:12px 13px;resize:vertical;l
   <div class="footer-bottom"><span>© Ресторан МЬЮС</span><span>Информация и фотографии — из предоставленной выгрузки сайта</span></div>
  </div>
 </footer>
-<div class="mobile-bar" aria-label="Быстрые действия"><a class="mobile-main" href="#request">Оставить заявку</a><a class="mobile-call" href="tel:+79911951316"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 16.4v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 10.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.9 3.2 2 2 0 0 1 3.9 1h3a2 2 0 0 1 2 1.7c.13.95.35 1.89.67 2.78a2 2 0 0 1-.45 2.11L7.85 8.86a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.89.32 1.83.54 2.78.67A2 2 0 0 1 21 16.4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Позвонить</a></div>
+<div class="mobile-bar" aria-label="Быстрые действия"><a class="mobile-main" href="#request">Оставить заявку</a><a class="mobile-call" href="tel:+79911951316">Позвонить</a><a class="mobile-extra" href="https://mews-tlt.ru/menu" target="_blank" rel="noopener">Меню</a><a class="mobile-extra" href="https://eda.yandex.ru/r/mews_restaurant?placeSlug=mews_restaurant" target="_blank" rel="noopener">Заказать доставку</a></div>
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
  <div class="modal-shell"><div class="modal">
   <h3 id="modalTitle">Заявка подготовлена</h3><p class="modal-sub">Проверьте данные. Для подтверждения бронирования менеджер свяжется с вами.</p>
@@ -692,3 +692,27 @@ textarea.control{height:96px;min-height:96px;padding:12px 13px;resize:vertical;l
 })();
 </script>
 </body></html>
+<style id="mobile-columns-and-actions-fix">
+@media (max-width:760px){
+  /* Keep every form column and its text inside its own grid track. */
+  .form-grid,.event-fields.visible{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));}
+  .form-grid > *, .event-fields.visible > *, .field,.field label,.field-label{min-width:0;max-width:100%;}
+  .field label,.field-label{white-space:normal;overflow-wrap:anywhere;word-break:normal;hyphens:auto;line-height:1.28;}
+  .event-fields.visible > .field > label{min-height:42px;display:flex;align-items:flex-end;font-size:clamp(11px,3.2vw,13px);}
+  .control{box-sizing:border-box;min-width:0;max-width:100%;width:100%;}
+  .mobile-bar{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;}
+  .mobile-bar a{box-sizing:border-box;min-width:0;width:100%;min-height:42px;padding:7px 6px!important;font-size:clamp(11px,3.2vw,13px)!important;line-height:1.15;white-space:normal;overflow-wrap:anywhere;}
+  .mobile-bar .mobile-main{grid-column:1;}
+  .mobile-bar .mobile-call{grid-column:2;}
+  .mobile-bar .mobile-extra{display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;color:var(--wine);border:1px solid var(--wine);}
+  .footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;}
+}
+@media(max-width:360px){
+  .form-card{padding-left:11px!important;padding-right:11px!important;}
+  .event-fields.visible{column-gap:7px!important;}
+  .event-fields.visible > .field > label{font-size:11px;min-height:44px;}
+  .event-fields.visible .control{font-size:12px;padding-left:6px;padding-right:20px;}
+  .mobile-bar{padding-left:9px!important;padding-right:9px!important;gap:6px!important;}
+  .mobile-bar a{font-size:11px!important;padding-inline:4px!important;}
+}
+</style>
